@@ -1,0 +1,22 @@
+def dfs_visit_post_order(grafo, v, visitados, post_order):
+    # Passo 1/2 do algoritmo de SCC: fazer a travessia DFS normal
+    visitados.add(v)
+    
+    # percorre a lista de quem v aponta
+    for vizinho in grafo.adj.get(v, []):
+        if vizinho not in visitados:
+            dfs_visit_post_order(grafo, vizinho, visitados, post_order)
+            
+    # assim que fechar as visitas, empilha os posts (DFS Numbering)
+    post_order.append(v)
+
+def obter_post_order_todas(grafo):
+    visitados = set()
+    post_order = []
+    
+    # Roda a dfs para todo nó que não foi visitado ainda
+    for no in grafo.obter_nos():
+        if no not in visitados:
+            dfs_visit_post_order(grafo, no, visitados, post_order)
+            
+    return post_order
