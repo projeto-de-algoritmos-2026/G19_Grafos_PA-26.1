@@ -1,14 +1,12 @@
-
-
 #Função de DFS simples que adiciona o post dos nós visitados em uma lista  -  Auxiliar
 def __dfs_visit_post_order(grafo, v, visitados, post_order):
     visitados.add(v)
-    # percorre a lista de adjacência do nó escolhido
+    #Percorre a lista de adjacência do nó escolhido
     for vizinho in grafo.adj.get(v, []):
         if vizinho not in visitados:
             __dfs_visit_post_order(grafo, vizinho, visitados, post_order)
             
-    # assim que fechar as visitas, empilha os posts
+    #Assim que fechar as visitas, empilha os posts
     post_order.append(v)
 
 #Função de DFS simples que adiciona cada nó em uma lista de componente (utilizada para o grafo reverso)    - Auxiliar
@@ -26,14 +24,12 @@ def obter_post_order_todas(grafo):
     visitados = set()
     post_order = []
     
-    # Roda a dfs para todo nó que não foi visitado ainda (para pegar possíveis desconexos)
+    #Roda a dfs para todo nó que não foi visitado ainda (para pegar possíveis desconexos)
     for no in grafo.obter_nos():
         if no not in visitados:
             __dfs_visit_post_order(grafo, no, visitados, post_order)
             
     return post_order
-
-
 
 #Função que retorna a lista de todos os componentes do grafo original
 def obter_componentes(grafo_reverso, order):
@@ -59,17 +55,23 @@ def construirGrafoComponentes(grafo, lista_componentes):
         for no in componente:
             mapeamento[no] = i
     
-    # cria arestas entre componentes distintos a partir do grafo original
+    #Cria arestas entre componentes distintos a partir do grafo original
     for u in grafo.adj:
         for v in grafo.adj[u]:
             if mapeamento[u] != mapeamento[v]:
                 arestas.add((mapeamento[u], mapeamento[v]))
 
-    # adiciona as arestas no grafo de componentes
+    #Adiciona as arestas no grafo de componentes
     for u, v in arestas:
         grafo_componentes.adicionar_aresta(u, v)
     
     return grafo_componentes
 
 
+def scc(grafo):
+    reverso = grafo.obter_grafo_reverso() 
+    post_order = obter_post_order_todas(grafo) #Primeiro passo: DFS contando os posts do grafo original
+    lista_componentes = obter_componentes(reverso, post_order) #Segundo passo: Obter os componentes existentes a partir de uma DFS no grafo revero (do maior post)
+    grafo_componentes = construirGrafoComponentes(grafo, lista_componentes) #Terceiro passo: Construir as novas arestas do grafo de componentes
+    return grafo_componentes
 
