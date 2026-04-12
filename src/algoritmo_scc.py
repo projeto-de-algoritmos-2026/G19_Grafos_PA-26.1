@@ -29,3 +29,15 @@ def dfs_reverso(grafo, v, visitados, componente):
         if vizinho not in visitados:
             dfs_reverso(grafo, vizinho, visitados, componente)
 
+
+def obter_componentes(grafo_reverso, order):
+    visitados = set()
+    componentes = []
+
+    for no in reversed(order):
+        if no not in visitados:
+            componente = []
+            dfs_reverso(grafo_reverso, no, visitados, componente)
+            componentes.append(componente)
+
+    return componentes
