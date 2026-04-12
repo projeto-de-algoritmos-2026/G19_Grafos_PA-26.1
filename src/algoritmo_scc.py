@@ -1,4 +1,4 @@
-def dfs_visit_post_order(grafo, v, visitados, post_order):
+def __dfs_visit_post_order(grafo, v, visitados, post_order):
     # Passo 1/2 do algoritmo de SCC: fazer a travessia DFS normal
     visitados.add(v)
     
@@ -20,3 +20,12 @@ def obter_post_order_todas(grafo):
             dfs_visit_post_order(grafo, no, visitados, post_order)
             
     return post_order
+
+def dfs_reverso(grafo, v, visitados, componente):
+    visitados.add(v)
+    componente.append(v)
+
+    for vizinho in grafo.adj.get(v, []):
+        if vizinho not in visitados:
+            dfs_reverso(grafo, vizinho, visitados, componente)
+
