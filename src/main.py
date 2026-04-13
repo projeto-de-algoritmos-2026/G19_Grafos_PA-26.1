@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.widgets import Button
-import networkx as nx
+import networkx as nx #Apenas interface do grafo
 from grafo import Grafo
 from algoritmo_scc import obter_post_order_todas, obter_componentes
 
