@@ -1,3 +1,4 @@
+from grafo import Grafo
 #Função de DFS simples que adiciona o post dos nós visitados em uma lista  -  Auxiliar
 def __dfs_visit_post_order(grafo, v, visitados, post_order):
     visitados.add(v)
