@@ -63,7 +63,7 @@ pip3 install -r requirements.txt
 Após instalar as dependências, execute:
 
 ```bash
-python main.py
+python src/main.py
 ```
 
 ## Outros

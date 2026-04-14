@@ -45,12 +45,12 @@ def montar_grafo():
 
 
 def imprimir_relatorio(bolhas, total_nos):
-    print('\n=== Sistema de Vigilancia Epidemiologica Municipal ===')
-    print(f'Individuos monitorados: {total_nos}')
-    print(f'Grupos identificados: {len(bolhas)}\n')
+    print('\n=== Sistema de Vigilância Epidemiológica Escolar ===')
+    print(f'Alunos monitorados: {total_nos}')
+    print(f'Bolhas identificadas: {len(bolhas)}\n')
 
     for i, b in enumerate(bolhas):
-        print(f'  Grupo {i + 1}: {", ".join(b)}')
+        print(f'  Bolha {i + 1}: {", ".join(b)}')
 
     print('======================================================\n')
 
@@ -66,11 +66,11 @@ def imprimir_prioridades(grafo_scc, bolhas):
 
     sources = [no for no in indegree if indegree[no] == 0]
 
-    print("\nFocos prioritários:\n")
+    print("\nFocos de Contágio Prioritários:\n")
 
     for comp_id in sources:
         pessoas = bolhas[comp_id]
-        print(f"Componente {comp_id} ({len(pessoas)} pessoas): {', '.join(pessoas)}")
+        print(f"Bolha {comp_id} ({len(pessoas)} alunos): {', '.join(pessoas)}")
 
     print("\n==============================\n")
 
