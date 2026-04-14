@@ -74,5 +74,5 @@ def scc(grafo):
     post_order = obter_post_order_todas(grafo) #Primeiro passo: DFS contando os posts do grafo original
     lista_componentes = obter_componentes(reverso, post_order) #Segundo passo: Obter os componentes existentes a partir de uma DFS no grafo revero (do maior post)
     grafo_componentes = construirGrafoComponentes(grafo, lista_componentes) #Terceiro passo: Construir as novas arestas do grafo de componentes
-    return grafo_componentes
+    return grafo_componentes, lista_componentes
 

@@ -94,7 +94,7 @@ def layout_em_clusters(nos_por_grupo, n_grupos, G_vis):
     return pos
 
 
-def desenhar(contatos, bolhas):
+def desenhar_grafo(contatos, bolhas):
     G_vis = nx.DiGraph()
     for u, v in contatos:
         G_vis.add_edge(u, v)
@@ -126,20 +126,45 @@ def desenhar(contatos, bolhas):
 
     plt.show()
 
+def desenhar_scc(grafo_scc):
+    import networkx as nx
+    import matplotlib.pyplot as plt
+
+    G = nx.DiGraph()
+
+    for u in grafo_scc.adj:
+        for v in grafo_scc.adj[u]:
+            G.add_edge(u, v)
+
+    pos = nx.spring_layout(G, seed=42)
+
+    plt.figure(figsize=(10, 6))
+    plt.title("Grafo Condensado (SCC)")
+
+    nx.draw(
+        G,
+        pos,
+        with_labels=True,
+        node_size=2000,
+        node_color="orange",
+        font_size=10,
+        arrows=True
+    )
+
+    plt.show()
 
 def main():
     g, contatos = montar_grafo()
 
-    grafo_scc = scc(g)
+    grafo_scc, bolhas = scc(g)
 
-    post_order = obter_post_order_todas(g)
-    bolhas = obter_componentes(g.obter_grafo_reverso(), post_order)
 
     imprimir_relatorio(bolhas, len(g.obter_nos()))
     imprimir_prioridades(grafo_scc, bolhas)
 
-    desenhar(contatos, bolhas)
-
+    desenhar_grafo(contatos, bolhas)
+    #novo grafo SCC separado
+    desenhar_scc(grafo_scc)
 
 if __name__ == '__main__':
     main()
