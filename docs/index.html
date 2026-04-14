@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vigilância Epidemiológica — G19 | Grafos & SCC</title>
+    <meta name="description"
+        content="Identificação de grupos críticos de transmissão da gripe em ambiente escolar utilizando grafos direcionados e o algoritmo de Componentes Fortemente Conexas (Kosaraju).">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="highlight-bar"></div>
+
+    <nav>
+        <div class="nav-marca">
+            <span class="nav-marca-dot"></span>
+            G19 — Grafos &amp; SCC
+        </div>
+        <ul class="nav-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#algoritmo">Algoritmo</a></li>
+            <li><a href="#codigo">Código</a></li>
+            <li><a href="#instalacao">Instalação</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="https://github.com/projeto-de-algoritmos-2026/G19_Grafos_PA-26.1" target="_blank"
+                    class="nav-cta">GitHub</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="hero">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Projeto de Algoritmos — Grupo 19 &middot; Componentes Fortemente Conexas
+        </div>
+        <h1>
+            Identificação de<br>
+            <span class="destaque">Bolhas Epidêmicas</span><br>
+            em Redes Escolares
+        </h1>
+        <p class="hero-desc">
+            Análise da propagação da gripe em um ambiente escolar por meio de grafos direcionados
+            e o algoritmo de Kosaraju para detecção de Componentes Fortemente Conexas,
+            mapeando grupos vulneráveis e priorizando campanhas de vacinação.
+        </p>
+        <div class="hero-acoes">
+            <a href="#algoritmo" class="btn-primario">Ver o Algoritmo</a>
+            <a href="#instalacao" class="btn-secundario">Como Executar</a>
+        </div>
+
+    </div>
+
+
+    <section id="sobre">
+        <div class="secao-header fade-in">
+            <span class="secao-tag">Contexto</span>
+            <h2 class="secao-titulo">O Problema Modelado</h2>
+            <p class="secao-desc">
+                Uma escola enfrenta um surto de gripe. Saber apenas quem está doente não é suficiente.
+                É preciso entender como a doença circula entre os alunos para agir de forma precisa.
+            </p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#FF456022;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#FF4560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6" cy="12" r="2" />
+                        <circle cx="18" cy="6" r="2" />
+                        <circle cx="18" cy="18" r="2" />
+                        <line x1="8" y1="11" x2="16" y2="7" />
+                        <line x1="8" y1="13" x2="16" y2="17" />
+                    </svg></div>
+                <h3>Modelagem como Grafo</h3>
+                <p>Cada aluno é um nó. Cada aresta direcionada representa uma possível rota de transmissão
+                    da gripe, baseada em interações registradas e na ordem de aparecimento dos sintomas.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#00B4D822;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9" />
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                        <polyline points="7 23 3 19 7 15" />
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                    </svg></div>
+                <h3>Componentes Fortemente Conexas</h3>
+                <p>Um grupo é um SCC quando todos os seus membros se alcançam mutuamente por caminhos
+                    direcionados, o que significa que a doença pode circular livremente dentro do grupo.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#06D6A022;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg></div>
+                <h3>Priorização de Vacinação</h3>
+                <p>A análise do grafo condensado aponta quais componentes são fontes (sem entrada de outros grupos),
+                    indicando os focos com maior potencial de disseminação para o resto da rede.</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#9B5DE522;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#9B5DE5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="6" height="6" rx="1" />
+                        <rect x="16" y="7" width="6" height="6" rx="1" />
+                        <rect x="9" y="14" width="6" height="6" rx="1" />
+                        <line x1="5" y1="13" x2="12" y2="17" />
+                        <line x1="19" y1="13" x2="12" y2="17" />
+                    </svg></div>
+                <h3>Grafo Condensado</h3>
+                <p>Após encontrar todos os SCCs, o algoritmo constrói um novo grafo onde cada componente
+                    é tratado como um único nó, revelando a estrutura macro da propagação epidêmica.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="algoritmo">
+        <div class="secao-header fade-in">
+            <span class="secao-tag">Implementação</span>
+            <h2 class="secao-titulo">Algoritmo de Kosaraju</h2>
+            <p class="secao-desc">
+                Dois passes de DFS são suficientes para encontrar todos os componentes fortemente conexos
+                em tempo linear O(V + E).
+            </p>
+        </div>
+
+        <div class="algoritmo-passos">
+            <div class="passo">
+                <div class="passo-numero" style="color:#FF4560; border-color:#FF456066;">1</div>
+                <div class="passo-corpo">
+                    <h3>DFS no Grafo Original</h3>
+                    <p>
+                        Executa uma busca em profundidade completa no grafo original, percorrendo todos os nós.
+                        Cada nó é registrado em uma lista de <code>post_order</code> no momento em que sua
+                        sub-árvore DFS é finalizada, ou seja, quando não há mais vizinhos a visitar.
+                        Isso garante que nós com maior "alcance" fiquem no final da lista.
+                    </p>
+                </div>
+            </div>
+            <div class="passo">
+                <div class="passo-numero" style="color:#00B4D8; border-color:#00B4D866;">2</div>
+                <div class="passo-corpo">
+                    <h3>Inversão das Arestas</h3>
+                    <p>
+                        Constrói o grafo reverso: para toda aresta <code>u → v</code> no grafo original,
+                        cria-se a aresta <code>v → u</code> no grafo reverso. Todos os nós são preservados.
+                        Isso isola os caminhos de retorno, permitindo que a segunda DFS identifique os
+                        grupos sem vazar entre componentes distintos.
+                    </p>
+                </div>
+            </div>
+            <div class="passo">
+                <div class="passo-numero" style="color:#06D6A0; border-color:#06D6A066;">3</div>
+                <div class="passo-corpo">
+                    <h3>DFS no Grafo Reverso</h3>
+                    <p>
+                        Itera sobre a lista <code>post_order</code> em ordem decrescente (do maior para o menor).
+                        Para cada nó ainda não visitado, executa uma DFS no grafo reverso. Todos os nós
+                        alcançados nessa DFS formam um único componente fortemente conexo. O processo repete
+                        até que todos os nós estejam atribuídos a um componente.
+                    </p>
+                </div>
+            </div>
+            <div class="passo">
+                <div class="passo-numero" style="color:#FFB703; border-color:#FFB70366;">4</div>
+                <div class="passo-corpo">
+                    <h3>Construção do Grafo Condensado</h3>
+                    <p>
+                        Cada SCC é colapsado em um único nó. Para toda aresta no grafo original que conecta
+                        vértices de componentes diferentes, cria-se uma aresta entre os nós correspondentes
+                        no grafo condensado. O resultado é um DAG (grafo acíclico dirigido) que representa
+                        a estrutura macro de propagação entre as bolhas.
+                    </p>
+                </div>
+            </div>
+            <div class="passo">
+                <div class="passo-numero" style="color:#9B5DE5; border-color:#9B5DE566;">5</div>
+                <div class="passo-corpo">
+                    <h3>Identificação de Focos Prioritários</h3>
+                    <p>
+                        No grafo condensado, componentes com <code>in-degree = 0</code> são fontes: não recebem
+                        influência de nenhum outro grupo. São os focos onde a doença provavelmente se originou
+                        ou pode se originar de forma independente, tornando-os prioridade máxima para
+                        intervenção de vacinação.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="codigo">
+        <div class="secao-header fade-in">
+            <span class="secao-tag">Código-fonte</span>
+            <h2 class="secao-titulo">Estrutura da Implementação</h2>
+            <p class="secao-desc">
+                Três módulos Python independentes: estrutura de dados, algoritmo SCC e orquestração
+                com visualização.
+            </p>
+        </div>
+
+        <div data-tabs>
+            <div class="tabs">
+                <button class="tab ativo" data-tab="grafo">grafo.py</button>
+                <button class="tab" data-tab="scc">algoritmo_scc.py</button>
+                <button class="tab" data-tab="main">main.py</button>
+            </div>
+
+            <div class="tab-conteudo ativo" data-tab="grafo">
+                <div class="bloco-codigo fade-in">
+                    <div class="bloco-codigo-header">
+                        <span class="bloco-codigo-nome">src/grafo.py</span>
+                        <span class="bloco-codigo-lang">Python</span>
+                    </div>
+                    <pre><code><span class="keyword">class</span> <span class="fn-name">Grafo</span>:
+    <span class="keyword">def</span> <span class="fn-name">__init__</span>(<span class="param">self</span>):
+        <span class="param">self</span>.adj = {}
+
+    <span class="keyword">def</span> <span class="fn-name">adicionar_aresta</span>(<span class="param">self</span>, <span class="param">u</span>, <span class="param">v</span>):
+        <span class="keyword">if</span> u <span class="keyword">not in</span> <span class="param">self</span>.adj:
+            <span class="param">self</span>.adj[u] = []
+        <span class="keyword">if</span> v <span class="keyword">not in</span> <span class="param">self</span>.adj:
+            <span class="param">self</span>.adj[v] = []
+        <span class="param">self</span>.adj[u].append(v)
+
+    <span class="keyword">def</span> <span class="fn-name">obter_grafo_reverso</span>(<span class="param">self</span>):
+        g_rev = <span class="fn-name">Grafo</span>()
+        <span class="keyword">for</span> u <span class="keyword">in</span> <span class="param">self</span>.adj:
+            <span class="keyword">for</span> v <span class="keyword">in</span> <span class="param">self</span>.adj[u]:
+                g_rev.<span class="fn-name">adicionar_aresta</span>(v, u)
+            <span class="keyword">if</span> u <span class="keyword">not in</span> g_rev.adj:
+                g_rev.adj[u] = []
+        <span class="keyword">return</span> g_rev
+
+    <span class="keyword">def</span> <span class="fn-name">obter_nos</span>(<span class="param">self</span>):
+        <span class="keyword">return</span> <span class="builtin">list</span>(<span class="param">self</span>.adj.<span class="builtin">keys</span>())</code></pre>
+                </div>
+                <div class="card fade-in" style="margin-top:20px;">
+                    <h3>Lista de Adjacência com Dicionário</h3>
+                    <p>A estrutura usa um dicionário Python como lista de adjacência. Isso garante acesso O(1)
+                        por nó e suporte natural a grafos com vértices de tipos heterogêneos (strings, inteiros).
+                        O método <code>obter_grafo_reverso()</code> cria um novo grafo sem modificar o original,
+                        preservando imutabilidade relativa durante o algoritmo.</p>
+                </div>
+            </div>
+
+            <div class="tab-conteudo" data-tab="scc">
+                <div class="bloco-codigo fade-in">
+                    <div class="bloco-codigo-header">
+                        <span class="bloco-codigo-nome">src/algoritmo_scc.py</span>
+                        <span class="bloco-codigo-lang">Python</span>
+                    </div>
+                    <pre><code><span class="keyword">def</span> <span class="fn-name">__dfs_visit_post_order</span>(<span class="param">grafo</span>, <span class="param">v</span>, <span class="param">visitados</span>, <span class="param">post_order</span>):
+    visitados.<span class="builtin">add</span>(v)
+    <span class="keyword">for</span> vizinho <span class="keyword">in</span> grafo.adj.<span class="builtin">get</span>(v, []):
+        <span class="keyword">if</span> vizinho <span class="keyword">not in</span> visitados:
+            <span class="fn-name">__dfs_visit_post_order</span>(grafo, vizinho, visitados, post_order)
+    post_order.<span class="builtin">append</span>(v)
+
+
+<span class="keyword">def</span> <span class="fn-name">__dfs_reverso</span>(<span class="param">grafo</span>, <span class="param">v</span>, <span class="param">visitados</span>, <span class="param">componente</span>):
+    visitados.<span class="builtin">add</span>(v)
+    componente.<span class="builtin">append</span>(v)
+    <span class="keyword">for</span> vizinho <span class="keyword">in</span> grafo.adj.<span class="builtin">get</span>(v, []):
+        <span class="keyword">if</span> vizinho <span class="keyword">not in</span> visitados:
+            <span class="fn-name">__dfs_reverso</span>(grafo, vizinho, visitados, componente)
+
+
+<span class="keyword">def</span> <span class="fn-name">obter_post_order_todas</span>(<span class="param">grafo</span>):
+    visitados = <span class="builtin">set</span>()
+    post_order = []
+    <span class="keyword">for</span> no <span class="keyword">in</span> grafo.<span class="fn-name">obter_nos</span>():
+        <span class="keyword">if</span> no <span class="keyword">not in</span> visitados:
+            <span class="fn-name">__dfs_visit_post_order</span>(grafo, no, visitados, post_order)
+    <span class="keyword">return</span> post_order
+
+
+<span class="keyword">def</span> <span class="fn-name">obter_componentes</span>(<span class="param">grafo_reverso</span>, <span class="param">order</span>):
+    visitados = <span class="builtin">set</span>()
+    componentes = []
+    <span class="keyword">for</span> no <span class="keyword">in</span> <span class="builtin">reversed</span>(order):
+        <span class="keyword">if</span> no <span class="keyword">not in</span> visitados:
+            componente = []
+            <span class="fn-name">__dfs_reverso</span>(grafo_reverso, no, visitados, componente)
+            componentes.<span class="builtin">append</span>(componente)
+    <span class="keyword">return</span> componentes
+
+
+<span class="keyword">def</span> <span class="fn-name">scc</span>(<span class="param">grafo</span>):
+    reverso = grafo.<span class="fn-name">obter_grafo_reverso</span>()
+    post_order = <span class="fn-name">obter_post_order_todas</span>(grafo)
+    lista_componentes = <span class="fn-name">obter_componentes</span>(reverso, post_order)
+    grafo_componentes = <span class="fn-name">construirGrafoComponentes</span>(grafo, lista_componentes)
+    <span class="keyword">return</span> grafo_componentes</code></pre>
+                </div>
+            </div>
+
+            <div class="tab-conteudo" data-tab="main">
+                <div class="bloco-codigo fade-in">
+                    <div class="bloco-codigo-header">
+                        <span class="bloco-codigo-nome">src/main.py — dataset de contatos</span>
+                        <span class="bloco-codigo-lang">Python</span>
+                    </div>
+                    <pre><code><span class="keyword">def</span> <span class="fn-name">montar_grafo</span>():
+    g = <span class="fn-name">Grafo</span>()
+    contatos = [
+        (<span class="string">'Aguiar'</span>, <span class="string">'Bruna'</span>), (<span class="string">'Bruna'</span>, <span class="string">'Cardoso'</span>), (<span class="string">'Cardoso'</span>, <span class="string">'Dulce'</span>), (<span class="string">'Dulce'</span>, <span class="string">'Aguiar'</span>),
+        (<span class="string">'Cardoso'</span>, <span class="string">'Enzo'</span>),
+
+        (<span class="string">'Enzo'</span>, <span class="string">'Fabiana'</span>), (<span class="string">'Fabiana'</span>, <span class="string">'Gustavo'</span>), (<span class="string">'Gustavo'</span>, <span class="string">'Helena'</span>),
+        (<span class="string">'Helena'</span>, <span class="string">'Ivan'</span>), (<span class="string">'Ivan'</span>, <span class="string">'Enzo'</span>),
+        (<span class="string">'Helena'</span>, <span class="string">'Jorge'</span>),
+        ...
+    ]
+    <span class="keyword">for</span> u, v <span class="keyword">in</span> contatos:
+        g.<span class="fn-name">adicionar_aresta</span>(u, v)
+    <span class="keyword">return</span> g, contatos
+
+
+<span class="keyword">def</span> <span class="fn-name">imprimir_prioridades</span>(<span class="param">grafo_scc</span>, <span class="param">bolhas</span>):
+    indegree = {no: <span class="builtin">0</span> <span class="keyword">for</span> no <span class="keyword">in</span> grafo_scc.adj}
+    <span class="keyword">for</span> u <span class="keyword">in</span> grafo_scc.adj:
+        <span class="keyword">for</span> v <span class="keyword">in</span> grafo_scc.adj[u]:
+            indegree[v] += <span class="builtin">1</span>
+    sources = [no <span class="keyword">for</span> no <span class="keyword">in</span> indegree <span class="keyword">if</span> indegree[no] == <span class="builtin">0</span>]
+    <span class="keyword">for</span> comp_id <span class="keyword">in</span> sources:
+        <span class="builtin">print</span>(<span class="string">f"Componente {comp_id}: {', '.join(bolhas[comp_id])}"</span>)</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="instalacao">
+        <div class="secao-header fade-in">
+            <span class="secao-tag">Como executar</span>
+            <h2 class="secao-titulo">Instalação e Uso</h2>
+            <p class="secao-desc">
+                Projeto em Python puro com dependências mínimas. Funciona em qualquer sistema com Python 3.x.
+            </p>
+        </div>
+
+        <div class="instalacao-bloco fade-in">
+            <div class="instalacao-passo">
+                <div class="instalacao-num">1</div>
+                <div>
+                    <h4>Clone o repositório</h4>
+                    <p>Faça o clone do projeto para a sua máquina local:</p>
+                    <div class="cmd"
+                        data-cmd="git clone https://github.com/projeto-de-algoritmos-2026/G19_Grafos_PA-26.1.git">
+                        git clone https://github.com/projeto-de-algoritmos-2026/G19_Grafos_PA-26.1.git
+                        <span class="copiar-msg">Copiado!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instalacao-passo">
+                <div class="instalacao-num">2</div>
+                <div>
+                    <h4>Crie e ative um ambiente virtual</h4>
+                    <p>Isolamento de dependências recomendado:</p>
+                    <div class="cmd" style="margin-bottom:8px;" data-cmd="python -m venv venv">
+                        python -m venv venv
+                        <span class="copiar-msg">Copiado!</span>
+                    </div>
+                    <div class="cmd" data-cmd="venv\Scripts\activate">
+                        venv\Scripts\activate &nbsp;<span style="color:var(--muted)"># Windows</span>
+                        <span class="copiar-msg">Copiado!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instalacao-passo">
+                <div class="instalacao-num">3</div>
+                <div>
+                    <h4>Instale as dependências</h4>
+                    <p>Matplotlib para visualização e NetworkX para o layout dos nós:</p>
+                    <div class="cmd" data-cmd="pip install -r requirements.txt">
+                        pip install -r requirements.txt
+                        <span class="copiar-msg">Copiado!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instalacao-passo">
+                <div class="instalacao-num">4</div>
+                <div>
+                    <h4>Execute o algoritmo</h4>
+                    <p>A partir da pasta <code>src/</code>, rode o script principal:</p>
+                    <div class="cmd" data-cmd="python src/main.py">
+                        python src/main.py
+                        <span class="copiar-msg">Copiado!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <section id="equipe">
+        <div class="secao-header fade-in">
+            <span class="secao-tag">Autores</span>
+            <h2 class="secao-titulo">Equipe</h2>
+            <p class="secao-desc">
+                Projeto desenvolvido para a disciplina de Projeto de Algoritmos na Universidade de Brasília, 2026.1.
+            </p>
+        </div>
+
+        <div class="equipe-grid">
+            <div class="membro-card fade-in">
+                <div class="membro-avatar" style="background: linear-gradient(135deg, #FF4560, #9B5DE5);">A</div>
+                <div>
+                    <div class="membro-nome">Artur Mendonça Arruda</div>
+                    <div class="membro-matricula">231033737</div>
+                </div>
+            </div>
+            <div class="membro-card fade-in">
+                <div class="membro-avatar" style="background: linear-gradient(135deg, #00B4D8, #06D6A0);">L</div>
+                <div>
+                    <div class="membro-nome">Lucas Mendonça Arruda</div>
+                    <div class="membro-matricula">231035464</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cards-grid" style="margin-top:32px;">
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#FFB70322;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#FFB703" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg></div>
+                <h3>Disciplina</h3>
+                <p>Projeto de Algoritmos, Universidade de Brasília<br>Semestre 2026.1, Grupo 19</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#00B4D822;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg></div>
+                <h3>Stack</h3>
+                <p>Python 3.x &middot; Matplotlib &middot; NetworkX</p>
+            </div>
+            <div class="card fade-in">
+                <div class="card-icone" style="background:#06D6A022;"><svg width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="#06D6A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="9" y1="13" x2="15" y2="13" />
+                        <line x1="9" y1="17" x2="12" y2="17" />
+                    </svg></div>
+                <h3>Licença</h3>
+                <p>MIT License. Livre para uso educacional e redistribuição com atribuição de autoria.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>G19 &middot; Grafos &amp; SCC &middot; Universidade de Brasília &middot; 2026.1</p>
+        <p style="margin-top:8px;">
+            <a href="https://github.com/projeto-de-algoritmos-2026/G19_Grafos_PA-26.1" target="_blank">Repositório no
+                GitHub</a>
+        </p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
