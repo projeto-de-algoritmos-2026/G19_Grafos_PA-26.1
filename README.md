@@ -1,7 +1,7 @@
-# Grafos1_Identificação_de_Grupos_críticos_Epidemia
+# Grafos_Vigilancia_Epidemiologica
 
 Número da Lista: 19  
-Conteúdo da Disciplina: Grafos2
+Conteúdo da Disciplina: Grafos
 
 ---
 
